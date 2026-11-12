@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alif Raditya Putra | Portofolio Web Developer</title>
+  <meta name="description" content="Portofolio Alif Raditya Putra, siswa X RPL SMK Ma'arif Batu.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { neon: '#2d7dff', neonsoft: '#6aa5ff', ink: '#060b1a', panel: '#0c1530' },
+        fontFamily: { head: ['"Space Grotesk"', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+      } }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: #060b1a; color: #cfd8f0; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-head { font-family: 'Space Grotesk', sans-serif; }
+    .glow-text { text-shadow: 0 0 18px rgba(45,125,255,.7); }
+    .card {
+      background: #0c1530; border: 1px solid rgba(45,125,255,.18); border-radius: 16px;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px); border-color: #2d7dff;
+      box-shadow: 0 0 0 1px #2d7dff, 0 12px 40px rgba(45,125,255,.35);
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.5rem;
+      border-radius: 999px; font-weight: 600; transition: all .3s ease;
+    }
+    .btn-fill { background: #2d7dff; color: #fff; box-shadow: 0 0 20px rgba(45,125,255,.5); }
+    .btn-fill:hover { box-shadow: 0 0 34px rgba(45,125,255,.9); transform: translateY(-2px); }
+    .btn-line { border: 1px solid #2d7dff; color: #6aa5ff; }
+    .btn-line:hover { background: rgba(45,125,255,.15); transform: translateY(-2px); }
+    .cursor { display: inline-block; width: 3px; background: #2d7dff; margin-left: 4px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .avatar-ring { animation: float 5s ease-in-out infinite; box-shadow: 0 0 60px rgba(45,125,255,.45); }
+    @keyframes float { 50% { transform: translateY(-12px); } }
+    .bar-fill { width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+    .grid-bg {
+      background-image: linear-gradient(rgba(45,125,255,.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(45,125,255,.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .nav-link { position: relative; transition: color .25s; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; height: 2px; width: 0; background: #2d7dff; transition: width .3s; }
+    .nav-link:hover, .nav-link.active { color: #6aa5ff; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #6aa5ff; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#home" class="font-head text-xl font-bold text-white">Alif<span class="text-neon">.dev</span></a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden text-white text-xl" aria-label="Buka menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden bg-ink/95 backdrop-blur border-t border-neon/20">
+      <ul class="px-5 py-4 space-y-3 text-sm font-medium">
+        <li><a href="#home" class="block nav-link-m">Home</a></li>
+        <li><a href="#about" class="block nav-link-m">About</a></li>
+        <li><a href="#skills" class="block nav-link-m">Skills</a></li>
+        <li><a href="#projects" class="block nav-link-m">Projects</a></li>
+        <li><a href="#contact" class="block nav-link-m">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="grid-bg min-h-screen flex items-center pt-24 pb-16 relative overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-neon/20 blur-3xl pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center relative">
+        <div class="order-2 md:order-1 text-center md:text-left">
+          <p class="text-neonsoft mb-3 font-medium">Halo, saya</p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight glow-text">Alif Raditya Putra</h1>
+          <p class="mt-5 text-xl sm:text-2xl text-neonsoft font-head h-9">
+            <span id="typing"></span><span class="cursor">&nbsp;</span>
+          </p>
+          <p class="mt-5 text-slate-400 max-w-lg mx-auto md:mx-0 leading-relaxed">
+            Siswa X RPL di SMK Ma'arif Batu yang suka membangun tampilan web yang rapi dan mudah dipakai.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
+            <a href="#projects" class="btn btn-fill"><i class="fa-solid fa-folder-open"></i> Lihat Project</a>
+            <a href="#contact" class="btn btn-line"><i class="fa-solid fa-envelope"></i> Hubungi Saya</a>
+          </div>
+        </div>
+        <div class="order-1 md:order-2 flex justify-center">
+          <div class="avatar-ring w-60 h-60 sm:w-72 sm:h-72 rounded-full p-1 bg-gradient-to-br from-neon to-neonsoft">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=AlifRadityaPutra&backgroundColor=b6e3f4"
+                 alt="Avatar ilustrasi Alif Raditya Putra" class="w-full h-full rounded-full bg-panel object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24">
+      <div class="max-w-6xl mx-auto px-5">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Tentang Saya</h2>
+        <div class="mt-2 h-1 w-16 bg-neon rounded"></div>
+        <div class="mt-10 grid md:grid-cols-5 gap-8">
+          <div class="card p-7 md:col-span-3">
+            <p class="leading-relaxed text-slate-300">
+              Saya adalah siswa kelas X RPL yang sedang mempelajari dasar pemrograman web, logika algoritma, dan pembuatan aplikasi digital.
+            </p>
+            <p class="mt-4 leading-relaxed text-slate-400">
+              Saat ini saya berfokus menjadi Web Developer: belajar menyusun halaman dengan HTML dan CSS, lalu menambahkan interaksi dengan JavaScript.
+            </p>
+          </div>
+          <div class="card p-7 md:col-span-2 space-y-4">
+            <div class="flex items-center gap-4"><i class="fa-solid fa-user text-neon w-5"></i><span>Alif Raditya Putra</span></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-school text-neon w-5"></i><span>SMK Ma'arif Batu</span></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-graduation-cap text-neon w-5"></i><span>Kelas X RPL</span></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-code text-neon w-5"></i><span>Web Developer</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-24 bg-panel/40">
+      <div class="max-w-6xl mx-auto px-5">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Skills</h2>
+        <div class="mt-2 h-1 w-16 bg-neon rounded"></div>
+        <div class="mt-10 grid md:grid-cols-2 gap-6" id="skillList">
+          <div class="card p-6"><div class="flex justify-between mb-3"><span class="font-medium text-white"><i class="fa-brands fa-html5 text-neon mr-3"></i>HTML5</span><span class="text-neonsoft">80%</span></div><div class="h-2 bg-ink rounded-full overflow-hidden"><div class="bar-fill h-full bg-gradient-to-r from-neon to-neonsoft rounded-full" data-w="80"></div></div></div>
+          <div class="card p-6"><div class="flex justify-between mb-3"><span class="font-medium text-white"><i class="fa-brands fa-css3-alt text-neon mr-3"></i>CSS3</span><span class="text-neonsoft">75%</span></div><div class="h-2 bg-ink rounded-full overflow-hidden"><div class="bar-fill h-full bg-gradient-to-r from-neon to-neonsoft rounded-full" data-w="75"></div></div></div>
+          <div class="card p-6"><div class="flex justify-between mb-3"><span class="font-medium text-white"><i class="fa-brands fa-js text-neon mr-3"></i>Dasar JavaScript</span><span class="text-neonsoft">50%</span></div><div class="h-2 bg-ink rounded-full overflow-hidden"><div class="bar-fill h-full bg-gradient-to-r from-neon to-neonsoft rounded-full" data-w="50"></div></div></div>
+          <div class="card p-6"><div class="flex justify-between mb-3"><span class="font-medium text-white"><i class="fa-solid fa-pen-ruler text-neon mr-3"></i>UI Design</span><span class="text-neonsoft">65%</span></div><div class="h-2 bg-ink rounded-full overflow-hidden"><div class="bar-fill h-full bg-gradient-to-r from-neon to-neonsoft rounded-full" data-w="65"></div></div></div>
+          <div class="card p-6 md:col-span-2"><div class="flex justify-between mb-3"><span class="font-medium text-white"><i class="fa-solid fa-wand-magic-sparkles text-neon mr-3"></i>Prompt Engineering</span><span class="text-neonsoft">70%</span></div><div class="h-2 bg-ink rounded-full overflow-hidden"><div class="bar-fill h-full bg-gradient-to-r from-neon to-neonsoft rounded-full" data-w="70"></div></div></div>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <span class="px-4 py-2 rounded-full border border-neon/40 text-neonsoft text-sm hover:bg-neon/15 hover:-translate-y-1 transition">HTML5</span>
+          <span class="px-4 py-2 rounded-full border border-neon/40 text-neonsoft text-sm hover:bg-neon/15 hover:-translate-y-1 transition">CSS3</span>
+          <span class="px-4 py-2 rounded-full border border-neon/40 text-neonsoft text-sm hover:bg-neon/15 hover:-translate-y-1 transition">Tailwind CSS</span>
+          <span class="px-4 py-2 rounded-full border border-neon/40 text-neonsoft text-sm hover:bg-neon/15 hover:-translate-y-1 transition">JavaScript</span>
+          <span class="px-4 py-2 rounded-full border border-neon/40 text-neonsoft text-sm hover:bg-neon/15 hover:-translate-y-1 transition">UI Design</span>
+          <span class="px-4 py-2 rounded-full border border-neon/40 text-neonsoft text-sm hover:bg-neon/15 hover:-translate-y-1 transition">Prompt Engineering</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-24">
+      <div class="max-w-6xl mx-auto px-5">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Project Latihan</h2>
+        <div class="mt-2 h-1 w-16 bg-neon rounded"></div>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <article class="card overflow-hidden flex flex-col">
+            <div class="h-44 overflow-hidden bg-gradient-to-br from-neon/40 to-ink">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=70" alt="Laptop berisi kode website" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-bold text-white">Website Profil Pribadi</h3>
+              <p class="mt-2 text-slate-400 text-sm flex-1">Dibuat menggunakan HTML &amp; Tailwind CSS.</p>
+              <div class="mt-4 flex gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-neon/15 text-neonsoft">HTML</span><span class="px-3 py-1 rounded-full bg-neon/15 text-neonsoft">Tailwind</span></div>
+              <a href="#" class="btn btn-line mt-5 justify-center text-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden flex flex-col">
+            <div class="h-44 overflow-hidden bg-gradient-to-br from-neon/40 to-ink">
+              <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=800&q=70" alt="Layar komputer berisi kode program" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-bold text-white">Kalkulator Web Sederhana</h3>
+              <p class="mt-2 text-slate-400 text-sm flex-1">Latihan logika aritmatika dasar.</p>
+              <div class="mt-4 flex gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-neon/15 text-neonsoft">JavaScript</span><span class="px-3 py-1 rounded-full bg-neon/15 text-neonsoft">Logika</span></div>
+              <a href="#" class="btn btn-line mt-5 justify-center text-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden flex flex-col">
+            <div class="h-44 overflow-hidden bg-gradient-to-br from-neon/40 to-ink">
+              <img src="https://images.unsplash.com/photo-1561070791-2526d30994b8?auto=format&fit=crop&w=800&q=70" alt="Rancangan desain antarmuka aplikasi" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-bold text-white">Desain UI Aplikasi Sekolah</h3>
+              <p class="mt-2 text-slate-400 text-sm flex-1">Rancangan antarmuka pengguna modern.</p>
+              <div class="mt-4 flex gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-neon/15 text-neonsoft">UI Design</span><span class="px-3 py-1 rounded-full bg-neon/15 text-neonsoft">Prototype</span></div>
+              <a href="#" class="btn btn-line mt-5 justify-center text-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 bg-panel/40">
+      <div class="max-w-6xl mx-auto px-5">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white">Kontak</h2>
+        <div class="mt-2 h-1 w-16 bg-neon rounded"></div>
+        <p class="mt-6 text-slate-400 max-w-xl">Tertarik berdiskusi atau berkolaborasi? Hubungi saya lewat salah satu kanal di bawah ini.</p>
+        <div class="mt-10 grid md:grid-cols-3 gap-6">
+          <a href="https://instagram.com/Alfyuera01" target="_blank" rel="noopener" class="card p-7 text-center block">
+            <i class="fa-brands fa-instagram text-4xl text-neon"></i>
+            <h3 class="mt-4 font-bold text-white">Instagram</h3>
+            <p class="mt-1 text-sm text-slate-400">@Alfyuera01</p>
+          </a>
+          <a href="https://github.com/AlfYuera234" target="_blank" rel="noopener" class="card p-7 text-center block">
+            <i class="fa-brands fa-github text-4xl text-neon"></i>
+            <h3 class="mt-4 font-bold text-white">GitHub</h3>
+            <p class="mt-1 text-sm text-slate-400">github.com/AlfYuera234</p>
+          </a>
+          <a href="mailto:alifradityaputra432@gmail.com" class="card p-7 text-center block">
+            <i class="fa-solid fa-envelope text-4xl text-neon"></i>
+            <h3 class="mt-4 font-bold text-white">Email</h3>
+            <p class="mt-1 text-sm text-slate-400 break-all">alifradityaputra432@gmail.com</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-8 border-t border-neon/20 text-center text-sm text-slate-500">
+    &copy; <span id="year">2026</span> Alif Raditya Putra. Dibuat dengan HTML, Tailwind CSS, dan JavaScript.
+  </footer>
+
+  <script>
+    // Typing effect
+    const roles = ['Web Developer', 'UI Designer', 'Siswa RPL', 'Prompt Engineer'];
+    const typingEl = document.getElementById('typing');
+    let r = 0, c = 0, deleting = false;
+    function type() {
+      const word = roles[r];
+      typingEl.textContent = word.substring(0, c);
+      let delay = deleting ? 50 : 110;
+      if (!deleting && c === word.length) { deleting = true; delay = 1400; }
+      else if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; delay = 400; }
+      c += deleting ? -1 : 1;
+      setTimeout(type, delay);
+    }
+    type();
+
+    // Navbar: background saat scroll
+    const navbar = document.getElementById('navbar');
+    function onScroll() {
+      navbar.classList.toggle('bg-ink/85', window.scrollY > 20);
+      navbar.classList.toggle('backdrop-blur-md', window.scrollY > 20);
+      navbar.classList.toggle('shadow-lg', window.scrollY > 20);
+    }
+    window.addEventListener('scroll', onScroll); onScroll();
+
+    // Menu mobile
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
+
+    // Progress bar skill terisi saat terlihat
+    const bars = document.querySelectorAll('.bar-fill');
+    const barObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.style.width = e.target.dataset.w + '%'; barObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    bars.forEach(b => barObs.observe(b));
+
+    // Tandai menu aktif sesuai section
+    const sections = document.querySelectorAll('main section');
+    const links = document.querySelectorAll('.nav-link');
+    const secObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => secObs.observe(s));
+
+    // Tahun footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
