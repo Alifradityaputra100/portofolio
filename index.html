@@ -20,11 +20,11 @@
   </script>
   <style>
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-    body { background: #060b1a; color: #cfd8f0; font-family: 'Inter', sans-serif; }
-    h1, h2, h3, .font-head { font-family: 'Space Grotesk', sans-serif; }
+    body { background: #362c2c; color: #cfd8f0; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-head { font-family: 'Century Gothic', sans-serif; }
     .glow-text { text-shadow: 0 0 18px rgba(45,125,255,.7); }
     .card {
-      background: #0c1530; border: 1px solid rgba(45,125,255,.18); border-radius: 16px;
+      background: #0f0814; border: 1px solid rgba(45,125,255,.18); border-radius: 16px;
       transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
     }
     .card:hover {
@@ -54,13 +54,148 @@
     .nav-link:hover, .nav-link.active { color: #6aa5ff; }
     .nav-link:hover::after, .nav-link.active::after { width: 100%; }
     a:focus-visible, button:focus-visible { outline: 2px solid #6aa5ff; outline-offset: 3px; }
+
+    /* ===== LOADING SCREEN ===== */
+    body.ld-lock { overflow: hidden; }
+    #loader {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 26px; background: #060b1a;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #loader.hilang { opacity: 0; visibility: hidden; }
+    .ld-panggung { position: relative; width: 140px; height: 170px; }
+    .ld-chibi {
+      position: absolute; left: 50%; bottom: 20px; width: 90px; height: 138px; margin-left: -45px;
+      transform-origin: bottom center;
+    }
+    .ld-rambut-b { position: absolute; top: -5px; left: -6px; width: 102px; height: 84px; background: #3a2b2b; border-radius: 50% 50% 40% 40%; z-index: 1; }
+    .ld-kuncir { position: absolute; top: 4px; width: 22px; height: 36px; background: #3a2b2b; border-radius: 50% 50% 60% 60%; z-index: 1; transform-origin: top center; }
+    .ld-kuncir.kiri  { left: -17px; animation: ld-ayun-k 1s ease-in-out infinite; }
+    .ld-kuncir.kanan { right: -17px; animation: ld-ayun-r 1s ease-in-out infinite; }
+    .ld-kepala { position: absolute; top: 0; left: 3px; width: 84px; height: 78px; background: #ffe0c8; border-radius: 50% 50% 46% 46%; z-index: 3; }
+    .ld-poni {
+      position: absolute; top: -4px; left: -3px; width: 90px; height: 42px; background: #3a2b2b;
+      border-radius: 50% 50% 0 0;
+      clip-path: polygon(0 0, 100% 0, 100% 72%, 90% 52%, 75% 84%, 50% 60%, 25% 84%, 10% 52%, 0 72%);
+    }
+    .ld-sisi { position: absolute; top: 26px; width: 9px; height: 36px; background: #3a2b2b; border-radius: 50% 50% 60% 60%; }
+    .ld-sisi.kiri { left: -1px; } .ld-sisi.kanan { right: -1px; }
+    .ld-m {
+      position: absolute; top: 42px; width: 13px; height: 18px;
+      background: linear-gradient(#2b2238, #5b4a78); border-radius: 50%; animation: ld-kedip 3s infinite;
+    }
+    .ld-m.kiri { left: 20px; } .ld-m.kanan { right: 20px; }
+    .ld-m::before { content: ""; position: absolute; top: 3px; left: 3px; width: 5px; height: 6px; background: #fff; border-radius: 50%; }
+    .ld-m::after  { content: ""; position: absolute; bottom: 3px; right: 2px; width: 3px; height: 3px; background: #fff; border-radius: 50%; opacity: .8; }
+    .ld-p { position: absolute; top: 60px; width: 14px; height: 8px; background: #ff8fa8; opacity: .75; border-radius: 50%; }
+    .ld-p.kiri { left: 8px; } .ld-p.kanan { right: 8px; }
+    .ld-mulut {
+      position: absolute; top: 63px; left: 50%; margin-left: -6px; width: 12px; height: 7px;
+      border: 2.5px solid #c0605a; border-top: none; border-radius: 0 0 12px 12px;
+    }
+    .ld-badan {
+      position: absolute; top: 72px; left: 20px; width: 50px; height: 36px; background: #fff;
+      border-radius: 14px 14px 4px 4px; z-index: 2; box-shadow: 0 0 0 1.5px #dfe5f5;
+    }
+    .ld-badan::before { content: ""; position: absolute; top: 3px; left: 50%; margin-left: -7px; width: 14px; height: 9px; background: #c0392b; border-radius: 50%; }
+    .ld-badan::after  { content: ""; position: absolute; top: 9px; left: 50%; margin-left: -2.5px; width: 5px; height: 16px; background: #a52a3a; border-radius: 0 0 3px 3px; }
+    .ld-rok {
+      position: absolute; top: 102px; left: 12px; width: 66px; height: 22px; z-index: 2;
+      background: repeating-linear-gradient(90deg, #a52a3a 0 6px, #8e2231 6px 12px);
+      clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); border-radius: 0 0 6px 6px;
+    }
+    .ld-kardigan { position: absolute; top: 99px; left: 16px; width: 58px; height: 9px; background: #f4a6b0; border-radius: 6px; z-index: 3; }
+    .ld-kardigan::after { content: ""; position: absolute; top: 3px; left: -4px; width: 14px; height: 14px; background: #f08fa0; border-radius: 4px 4px 7px 7px; transform: rotate(18deg); }
+    .ld-lengan {
+      position: absolute; top: 80px; width: 12px; height: 26px; background: #fff;
+      border-radius: 8px; transform-origin: top center; z-index: 2; box-shadow: 0 0 0 1.5px #dfe5f5;
+    }
+    .ld-lengan::after { content: ""; position: absolute; bottom: -5px; left: 0; width: 12px; height: 12px; background: #ffe0c8; border-radius: 50%; }
+    .ld-lengan.kiri::before { content: ""; position: absolute; bottom: 5px; left: 0; width: 12px; height: 4px; background: #ff7fa5; border-radius: 3px; z-index: 1; }
+    .ld-lengan.kiri  { left: 8px; transform: rotate(6deg); }
+    .ld-lengan.kanan { right: 8px; animation: ld-sapa .6s ease-in-out infinite alternate; }
+    .ld-kaki { position: absolute; top: 118px; width: 14px; height: 20px; background: #fff; border-radius: 6px 6px 8px 8px; z-index: 1; box-shadow: 0 0 0 1.5px #dfe5f5; }
+    .ld-kaki::after { content: ""; position: absolute; bottom: -2px; left: -2px; width: 18px; height: 8px; background: #5a3a30; border-radius: 8px 8px 6px 6px; }
+    .ld-kaki.kiri { left: 27px; } .ld-kaki.kanan { right: 27px; }
+    .ld-bayangan {
+      position: absolute; left: 50%; bottom: 6px; margin-left: -45px; width: 90px; height: 14px;
+      background: rgba(45,125,255,.25); border-radius: 50%;
+    }
+    .ld-bintang { position: absolute; font-size: 20px; color: #ff8fb1; animation: ld-kelip 1.6s ease-in-out infinite; }
+    .ld-b1 { top: 6px; left: 0; }
+    .ld-b2 { top: 26px; right: -4px; animation-delay: .5s; }
+    .ld-b3 { top: 70px; left: -14px; animation-delay: 1s; font-size: 14px; }
+    @keyframes ld-loncat {
+      0%   { transform: translateY(0) scale(1.18, .8); }
+      20%  { transform: translateY(0) scale(.92, 1.1); }
+      50%  { transform: translateY(-42px) scale(.97, 1.05); }
+      80%  { transform: translateY(0) scale(.95, 1.08); }
+      100% { transform: translateY(0) scale(1.18, .8); }
+    }
+    @keyframes ld-ayun-k { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(-6deg); } }
+    @keyframes ld-ayun-r { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(6deg); } }
+    @keyframes ld-sapa { from { transform: rotate(-130deg); } to { transform: rotate(-168deg); } }
+    @keyframes ld-bayang { 0%, 100% { transform: scale(1.1); opacity: 1; } 50% { transform: scale(.55); opacity: .5; } }
+    @keyframes ld-kedip { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+    @keyframes ld-kelip { 0%, 100% { transform: scale(.4) rotate(0); opacity: .3; } 50% { transform: scale(1.1) rotate(180deg); opacity: 1; } }
+    .ld-teks { font-size: 1.05rem; font-weight: 700; color: #cfd8f0; text-align: center; padding: 0 20px; }
+    .ld-teks b { color: #6aa5ff; }
+    .ld-titik span { display: inline-block; animation: ld-naik 1s infinite; }
+    .ld-titik span:nth-child(2) { animation-delay: .15s; }
+    .ld-titik span:nth-child(3) { animation-delay: .3s; }
+    @keyframes ld-naik { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+    .ld-bar { width: 200px; height: 10px; background: #0c1530; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 2px rgba(45,125,255,.5); }
+    .ld-bar i {
+      display: block; height: 100%; width: 0; border-radius: 20px; background-size: 28px 28px;
+      background-image: repeating-linear-gradient(45deg, #2d7dff 0 10px, #6aa5ff 10px 20px);
+      animation: ld-isi 2.4s ease-out forwards, ld-geser 1s linear infinite;
+    }
+    @keyframes ld-isi { to { width: 100%; } }
+    @keyframes ld-geser { to { background-position: 28px 0; } }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
+      .ld-bar i { width: 100%; }
     }
   </style>
 </head>
-<body class="antialiased">
+<body class="antialiased ld-lock">
+
+  <!-- LOADING SCREEN -->
+  <div id="loader" aria-live="polite">
+    <div class="ld-panggung">
+      <span class="ld-bintang ld-b1">♥</span>
+      <span class="ld-bintang ld-b2">♥</span>
+      <span class="ld-bintang ld-b3">♥</span>
+      <div class="ld-chibi">
+        <div class="ld-rambut-b"></div>
+        <div class="ld-kuncir kiri"></div>
+        <div class="ld-kuncir kanan"></div>
+        <div class="ld-kepala">
+          <div class="ld-sisi kiri"></div>
+          <div class="ld-sisi kanan"></div>
+          <div class="ld-poni"></div>
+          <div class="ld-m kiri"></div>
+          <div class="ld-m kanan"></div>
+          <div class="ld-p kiri"></div>
+          <div class="ld-p kanan"></div>
+          <div class="ld-mulut"></div>
+        </div>
+        <div class="ld-lengan kiri"></div>
+        <div class="ld-lengan kanan"></div>
+        <div class="ld-badan"></div>
+        <div class="ld-rok"></div>
+        <div class="ld-kardigan"></div>
+        <div class="ld-kaki kiri"></div>
+        <div class="ld-kaki kanan"></div>
+      </div>
+      <div class="ld-bayangan"></div>
+    </div>
+    <div class="ld-teks">Portofolio <b>Alif</b> lagi disiapin, sebentar ya<span class="ld-titik"><span>.</span><span>.</span><span>.</span></span></div>
+    <div class="ld-bar"><i></i></div>
+  </div>
 
   <!-- NAVBAR -->
   <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
@@ -109,7 +244,7 @@
         </div>
         <div class="order-1 md:order-2 flex justify-center">
           <div class="avatar-ring w-60 h-60 sm:w-72 sm:h-72 rounded-full p-1 bg-gradient-to-br from-neon to-neonsoft">
-            <img src="https://api.dicebear.com/11.x/lorelei/svg?backgroundColor=f1ece4&scale=1.15&skinColor=fffdf9&hairColor=2f2a24&eyebrowsColor=2f2a24&eyesColor=2f2a24&noseColor=2f2a24&mouthColor=2f2a24&frecklesColor=2f2a24&glassesColor=2f2a24&earringsColor=2f2a24&hairAccessoriesColor=2f2a24&outlineColor=2f2a24&seed=Leo"
+            <img src="https://api.dicebear.com/11.x/pixelbot/svg?seed=Felix"
                  alt="Avatar ilustrasi Alif Raditya Putra" class="w-full h-full rounded-full bg-panel object-cover">
           </div>
         </div>
@@ -124,17 +259,18 @@
         <div class="mt-10 grid md:grid-cols-5 gap-8">
           <div class="card p-7 md:col-span-3">
             <p class="leading-relaxed text-slate-300">
-              Saya adalah siswa kelas X RPL yang sedang mempelajari dasar pemrograman web, logika algoritma, dan pembuatan aplikasi digital.
+              Saya adalah siswa kelas X RPL yang sedang mempelajari dasar pemrograman web, logika algoritma,pembuatan aplikasi,DLL.
             </p>
             <p class="mt-4 leading-relaxed text-slate-400">
               Saat ini saya berfokus menjadi Web Developer: belajar menyusun halaman dengan HTML dan CSS, lalu menambahkan interaksi dengan JavaScript.
             </p>
           </div>
           <div class="card p-7 md:col-span-2 space-y-4">
-            <div class="flex items-center gap-4"><i class="fa-solid fa-user text-neon w-5"></i><span>Alif Raditya Putra</span></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-user text-neon w-5"></i><span>Alif Raditya Putra/Alfyuera</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-school text-neon w-5"></i><span>SMK Ma'arif Batu</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-graduation-cap text-neon w-5"></i><span>Kelas X RPL</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-code text-neon w-5"></i><span>Web Developer</span></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-gamepad text-neon w-5"></i><span>Bermain Game</span></div>
           </div>
         </div>
       </div>
@@ -196,11 +332,11 @@
 
           <article class="card overflow-hidden flex flex-col">
             <div class="h-44 overflow-hidden bg-gradient-to-br from-neon/40 to-ink">
-              <img src="https://images.unsplash.com/photo-1561070791-2526d30994b8?auto=format&fit=crop&w=800&q=70" alt="Rancangan desain antarmuka aplikasi" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEM1NvRiahwNmtWVfTknAzbihiCMVbDz8JnzCKHikm2uCmepvM6fP1ERRI&s=10" alt="Rancangan desain antarmuka aplikasi" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-xl font-bold text-white">Desain UI Aplikasi Sekolah</h3>
-              <p class="mt-2 text-slate-400 text-sm flex-1">Rancangan antarmuka pengguna modern.</p>
+              <h3 class="text-xl font-bold text-white">Desain UI Aplikasi Berguna</h3>
+              <p class="mt-2 text-slate-400 text-sm flex-1">Rancangan antarmuka pengguna modern dan kekinian.</p>
               <div class="mt-4 flex gap-2 text-xs"><span class="px-3 py-1 rounded-full bg-neon/15 text-neonsoft">UI Design</span><span class="px-3 py-1 rounded-full bg-neon/15 text-neonsoft">Prototype</span></div>
               <a href="#" class="btn btn-line mt-5 justify-center text-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
             </div>
@@ -230,7 +366,7 @@
           <a href="mailto:alifradityaputra432@gmail.com" class="card p-7 text-center block">
             <i class="fa-solid fa-envelope text-4xl text-neon"></i>
             <h3 class="mt-4 font-bold text-white">Email</h3>
-            <p class="mt-1 text-sm text-slate-400 break-all">alifradityaputra432@gmail.com</p>
+            <p class="mt-1 text-sm text-slate-400 break-all">alifradityaputra9@gmail.com</p>
           </a>
         </div>
       </div>
@@ -243,6 +379,19 @@
   </footer>
 
   <script>
+    // Loading screen: tampil minimal 2,5 detik, hilang setelah halaman selesai dimuat
+    const ldMulai = Date.now();
+    const LD_MIN = 2500; // ubah durasi minimal (milidetik)
+    window.addEventListener('load', () => {
+      const sisa = Math.max(0, LD_MIN - (Date.now() - ldMulai));
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.classList.add('hilang');
+        document.body.classList.remove('ld-lock');
+        setTimeout(() => loader.remove(), 700);
+      }, sisa);
+    });
+
     // Typing effect
     const roles = ['Web Developer', 'UI Designer', 'Siswa RPL', 'Prompt Engineer'];
     const typingEl = document.getElementById('typing');
